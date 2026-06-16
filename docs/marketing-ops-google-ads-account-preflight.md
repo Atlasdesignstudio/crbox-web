@@ -4,9 +4,9 @@
 
 - Phase: 3E
 - Mode: google_ads_read_only_account_preflight
-- Generated: 2026-06-16T10:18:29.880Z
-- Overall status: blocked_missing_google_ads_credentials
-- Import readiness classification: blocked_missing_credentials
+- Generated: 2026-06-16T20:39:19.410Z
+- Overall status: blocked_google_ads_api_access_unavailable
+- Import readiness classification: blocked_api_access
 - This phase is read-only account preflight only.
 - No conversion actions are created or imported.
 - No Google Ads campaigns, audiences, goals, GA4 links, GA4 objects, GTM objects, Meta objects, or runtime files are changed.
@@ -37,10 +37,10 @@
 
 | Check | Status |
 | --- | --- |
-| Credential status | blocked_missing_google_ads_credentials |
+| Credential status | ready_for_read_only_attempt |
 | API read access available | false |
 | Customer ID accessible | false |
-| Permission error | false |
+| Permission error | true |
 | Developer token error | false |
 | OAuth error | false |
 | Account not found | false |
@@ -49,8 +49,8 @@
 
 | Field | Value |
 | --- | --- |
-| status | blocked_missing_google_ads_account_id |
-| customerId | not_available |
+| status | not_checked |
+| customerId | 144...5096 |
 | descriptiveName | not_checked |
 | manager | not_checked |
 | currencyCode | not_checked |
@@ -102,7 +102,7 @@ Duplicate-risk result: not_checked
 
 ## Import readiness classification
 
-- blocked_missing_credentials
+- blocked_api_access
 
 ## Human recommendations
 
@@ -124,7 +124,7 @@ Recommended next phase: Phase 3E-Fix - Google Ads Credentials / Account Access S
 - GA4 writes made: false
 - GTM writes made: false
 - GTM published: false
-- Google Ads touched: false
+- Google Ads touched: read_only_only
 - Google Ads writes made: false
 - Google Ads conversion actions created: false
 - Google Ads conversions imported: false

@@ -115,19 +115,19 @@
     <h1>Google Ads Read-only Account Preflight</h1>
     <p>Read-only account/access and duplicate-risk preflight before any Google Ads conversion import or apply phase.</p>
     <div class="summary">
-      <div><span class="chip bad">BLOCKED MISSING GOOGLE ADS CREDENTIALS</span><p>Overall status</p></div>
-      <div><span class="chip bad">BLOCKED MISSING GOOGLE ADS CREDENTIALS</span><p>Credentials</p></div>
+      <div><span class="chip bad">BLOCKED GOOGLE ADS API ACCESS UNAVAILABLE</span><p>Overall status</p></div>
+      <div><span class="chip good">READY FOR READ ONLY ATTEMPT</span><p>Credentials</p></div>
       <div><span class="chip neutral">NOT AVAILABLE</span><p>API read access</p></div>
-      <div><span class="chip bad">BLOCKED MISSING CREDENTIALS</span><p>Import readiness</p></div>
+      <div><span class="chip bad">BLOCKED API ACCESS</span><p>Import readiness</p></div>
     </div>
   </header>
   <main>
     <section>
       <h2>Credential/account access status</h2>
       <div class="grid">
-        <article class="card"><div class="kicker">Customer ID</div><span class="chip neutral">NOT AVAILABLE</span><p>not_available</p></article>
-        <article class="card"><div class="kicker">Login customer ID</div><span class="chip neutral">NOT AVAILABLE</span><p>not_available</p></article>
-        <article class="card"><div class="kicker">Permission</div><span class="chip bad">BLOCKED MISSING GOOGLE ADS CREDENTIALS</span><p>blocked_missing_google_ads_credentials</p></article>
+        <article class="card"><div class="kicker">Customer ID</div><span class="chip good">TRUE</span><p>144...5096</p></article>
+        <article class="card"><div class="kicker">Login customer ID</div><span class="chip good">TRUE</span><p>631...9242</p></article>
+        <article class="card"><div class="kicker">Permission</div><span class="chip bad">PERMISSION ERROR</span><p>permission_error</p></article>
         <article class="card"><div class="kicker">Existing actions</div><h3>0</h3><p>Safe conversion action inventory count.</p></article>
       </div>
     </section>
@@ -136,8 +136,8 @@
       <div class="table-wrap">
         <table>
           <thead><tr><th>Field</th><th>Value</th></tr></thead>
-          <tbody><tr><td>status</td><td>blocked_missing_google_ads_account_id</td></tr>
-<tr><td>customerId</td><td>not_available</td></tr>
+          <tbody><tr><td>status</td><td>not_checked</td></tr>
+<tr><td>customerId</td><td>144...5096</td></tr>
 <tr><td>descriptiveName</td><td>not_checked</td></tr>
 <tr><td>manager</td><td>not_checked</td></tr>
 <tr><td>currencyCode</td><td>not_checked</td></tr>
@@ -186,7 +186,7 @@
     </section>
     <section>
       <h2>Import readiness classification</h2>
-      <div class="note"><span class="chip bad">BLOCKED MISSING CREDENTIALS</span><p>Google Ads is not marked execution-ready by this phase.</p></div>
+      <div class="note"><span class="chip bad">BLOCKED API ACCESS</span><p>Google Ads is not marked execution-ready by this phase.</p></div>
     </section>
     <section>
       <h2>Human recommendations</h2>
@@ -212,6 +212,6 @@
       </div>
     </section>
   </main>
-  <footer>Generated 2026-06-16T10:18:29.880Z from local source artifacts and read-only preflight checks. This browser artifact performs no live API calls.</footer>
+  <footer>Generated 2026-06-16T20:39:19.410Z from local source artifacts and read-only preflight checks. This browser artifact performs no live API calls.</footer>
 </body>
 </html>
