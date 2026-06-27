@@ -58,7 +58,11 @@ const PLANNED_ACTION_NAMES = Object.freeze([
 function readJson(root, relativePath) {
   const absolutePath = path.join(root, relativePath);
   if (!fs.existsSync(absolutePath)) return null;
-  return JSON.parse(fs.readFileSync(absolutePath, 'utf8'));
+  try {
+    return JSON.parse(fs.readFileSync(absolutePath, 'utf8'));
+  } catch (error) {
+    return null;
+  }
 }
 
 function writeJson(filePath, data) {
