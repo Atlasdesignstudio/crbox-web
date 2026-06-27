@@ -1,0 +1,331 @@
+{
+  "generatedAt": "2026-06-27T23:35:29.296Z",
+  "phase": "3F",
+  "mode": "google_ads_apply_payload_final_review_only",
+  "sourceArtifacts": [
+    "docs/marketing-ops-paid-media-conversion-map.json",
+    "docs/marketing-ops-google-ads-import-planning.json",
+    "docs/marketing-ops-google-ads-import-payload-review.json",
+    "docs/marketing-ops-google-ads-account-preflight.json",
+    "docs/marketing-ops-ga4-monitoring-readiness.json",
+    "docs/marketing-ops-ga4-event-processing-validation.json",
+    "docs/marketing-ops-ga4-monitoring-dashboard.json",
+    "docs/marketing-ops-gtm-publish-result.json",
+    "docs/marketing-ops-gtm-post-publish-smoke-test.json"
+  ],
+  "sourceArtifactAvailability": [
+    {
+      "path": "docs/marketing-ops-paid-media-conversion-map.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-import-planning.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-import-payload-review.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-account-preflight.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-ga4-monitoring-readiness.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-ga4-event-processing-validation.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-ga4-monitoring-dashboard.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-gtm-publish-result.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-gtm-post-publish-smoke-test.json",
+      "available": true,
+      "requiredForStatus": true
+    }
+  ],
+  "overallStatus": "ready_for_apply_payload_final_review_with_mapping_required",
+  "sourceStatus": {
+    "phase3A1Readiness": "pass",
+    "phase3A2Validation": "pass_with_limitations",
+    "phase3A3Dashboard": "ready_with_limitations",
+    "phase3BConversionMap": "ready_for_import_planning_with_limitations",
+    "phase3CGoogleAdsImportPlanning": "ready_for_google_ads_import_planning_with_limitations",
+    "phase3DPayloadReview": "ready_for_payload_review_with_manual_prerequisites",
+    "phase3DApplyAllowed": false,
+    "phase3DExecuteNow": false,
+    "phase3EAccountPreflight": "read_only_preflight_pass_with_findings",
+    "phase3EImportReadiness": "manual_confirmation_required",
+    "gtmPublishedVersion": "4",
+    "postPublishSmokeTest": "pass"
+  },
+  "accountContext": {
+    "descriptiveName": "CRBOX",
+    "accountIdentityStatus": "read_success",
+    "apiReadAccess": "read_only_access_succeeded",
+    "existingConversionActionsCount": 5,
+    "phase3EDuplicateRisk": "low_no_existing_name_matches",
+    "ga4LinkStatus": "requires_manual_confirmation",
+    "autoTaggingStatus": "checked",
+    "importReadinessClassification": "manual_confirmation_required"
+  },
+  "payloadScope": {
+    "mode": "final_review_only_no_apply",
+    "applyAllowed": false,
+    "executeNow": false,
+    "requiresExplicitApprovalBeforeApply": true,
+    "requiresGA4GoogleAdsLinkConfirmation": true,
+    "requiresConversionGoalReview": true,
+    "requiresExistingActionMappingReview": true,
+    "requiresNoFakeValuesConfirmation": true
+  },
+  "actionDecisions": [
+    {
+      "eventName": "quote_request_submit_success",
+      "conversionActionName": "CRBOX - Quote Request Submitted",
+      "group": "primary",
+      "eligibleForFutureApply": true,
+      "finalGoNoGo": "go_for_human_mapping_review_no_apply",
+      "conflictStatus": "same_event_existing_action_requires_mapping",
+      "existingActionMatches": [
+        {
+          "id": "7651188691",
+          "name": "CRBOX Website (web) quote_request_submit_success",
+          "status": "HIDDEN",
+          "type": "GOOGLE_ANALYTICS_4_CUSTOM",
+          "category": "REQUEST_QUOTE",
+          "includeInConversionsMetric": false,
+          "primaryForGoal": false,
+          "ownerCustomer": "144...5096"
+        }
+      ],
+      "includeInConversionsRecommendation": true,
+      "conversionValueRecommendation": "no_fake_value_initially",
+      "categoryRecommendation": "REQUEST_QUOTE",
+      "attributionRecommendation": "Use Google Ads data-driven attribution if available; document any inherited GA4 import behavior.",
+      "countingRecommendation": "ONE_PER_CLICK preferred for lead form submissions; review against existing GA4 imported action settings before apply.",
+      "biddingUse": "primary_bidding",
+      "ownerManualConfirmationRequirements": [
+        "Confirm this is the canonical quote lead action.",
+        "Map existing same-event GA4 import instead of creating a duplicate if appropriate.",
+        "Confirm GA4-Google Ads link state.",
+        "Confirm no fake values will be assigned.",
+        "Confirm no campaigns will be created during import apply.",
+        "Review existing same-event Google Ads conversion action and map it instead of creating a duplicate if it is canonical."
+      ],
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "signup_success",
+      "conversionActionName": "CRBOX - Signup Completed",
+      "group": "primary_quality_dependent",
+      "eligibleForFutureApply": true,
+      "finalGoNoGo": "go_for_human_mapping_review_no_apply",
+      "conflictStatus": "same_event_existing_action_requires_mapping",
+      "existingActionMatches": [
+        {
+          "id": "7651188688",
+          "name": "CRBOX Website (web) signup_success",
+          "status": "HIDDEN",
+          "type": "GOOGLE_ANALYTICS_4_CUSTOM",
+          "category": "PAGE_VIEW",
+          "includeInConversionsMetric": false,
+          "primaryForGoal": false,
+          "ownerCustomer": "144...5096"
+        }
+      ],
+      "includeInConversionsRecommendation": "quality_dependent",
+      "conversionValueRecommendation": "no_fake_value_initially",
+      "categoryRecommendation": "SIGNUP",
+      "attributionRecommendation": "Use Google Ads data-driven attribution if available; keep quality caveat attached.",
+      "countingRecommendation": "ONE_PER_CLICK preferred if used for acquisition optimization; confirm quality before primary bidding.",
+      "biddingUse": "secondary_observation_until_quality_confirmed",
+      "ownerManualConfirmationRequirements": [
+        "Decide whether signup is primary immediately, secondary observation first, or excluded until quality validation.",
+        "Confirm GA4-Google Ads link state.",
+        "Confirm no fake values will be assigned.",
+        "Confirm no campaigns will be created during import apply.",
+        "Review existing same-event Google Ads conversion action and map it instead of creating a duplicate if it is canonical.",
+        "Approve signup quality handling before including in the conversions column."
+      ],
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "contact_form_submit_success",
+      "conversionActionName": "CRBOX - Contact Form Submitted",
+      "group": "secondary_observation",
+      "eligibleForFutureApply": true,
+      "finalGoNoGo": "go_for_final_review_no_apply",
+      "conflictStatus": "no_existing_match",
+      "existingActionMatches": [],
+      "includeInConversionsRecommendation": false,
+      "conversionValueRecommendation": "no_fake_value_initially",
+      "categoryRecommendation": "CONTACT",
+      "attributionRecommendation": "Use reporting attribution only until commercial intent is confirmed.",
+      "countingRecommendation": "ONE_PER_CLICK preferred for contact form submissions.",
+      "biddingUse": "secondary_observation",
+      "ownerManualConfirmationRequirements": [
+        "Confirm contact form submissions are commercial before any bidding use.",
+        "Confirm GA4-Google Ads link state.",
+        "Confirm no fake values will be assigned.",
+        "Confirm no campaigns will be created during import apply."
+      ],
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "calculator_result",
+      "conversionActionName": "CRBOX - Calculator Result Generated",
+      "group": "secondary_observation",
+      "eligibleForFutureApply": true,
+      "finalGoNoGo": "go_for_final_review_no_apply",
+      "conflictStatus": "no_existing_match",
+      "existingActionMatches": [],
+      "includeInConversionsRecommendation": false,
+      "conversionValueRecommendation": "no_fake_value_initially",
+      "categoryRecommendation": "DEFAULT",
+      "attributionRecommendation": "Use as diagnostic/remarketing signal only.",
+      "countingRecommendation": "MANY_PER_CLICK acceptable for engagement analysis; do not use for primary bidding initially.",
+      "biddingUse": "remarketing_signal_or_secondary_observation",
+      "ownerManualConfirmationRequirements": [
+        "Confirm it remains secondary because it is not a confirmed lead.",
+        "Confirm GA4-Google Ads link state.",
+        "Confirm no fake values will be assigned.",
+        "Confirm no campaigns will be created during import apply."
+      ],
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "whatsapp_click",
+      "conversionActionName": "CRBOX - WhatsApp Click",
+      "group": "secondary_observation",
+      "eligibleForFutureApply": true,
+      "finalGoNoGo": "go_for_final_review_no_apply",
+      "conflictStatus": "no_existing_match",
+      "existingActionMatches": [],
+      "includeInConversionsRecommendation": false,
+      "conversionValueRecommendation": "no_fake_value_initially",
+      "categoryRecommendation": "CONTACT",
+      "attributionRecommendation": "Use as secondary contact-intent signal.",
+      "countingRecommendation": "ONE_PER_CLICK preferred; click does not confirm conversation.",
+      "biddingUse": "secondary_observation",
+      "ownerManualConfirmationRequirements": [
+        "Confirm no duplicate WhatsApp tracking source exists before apply.",
+        "Confirm GA4-Google Ads link state.",
+        "Confirm no fake values will be assigned.",
+        "Confirm no campaigns will be created during import apply."
+      ],
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "email_click",
+      "conversionActionName": "CRBOX - Email Click",
+      "group": "secondary_observation",
+      "eligibleForFutureApply": true,
+      "finalGoNoGo": "go_for_final_review_no_apply",
+      "conflictStatus": "no_existing_match",
+      "existingActionMatches": [],
+      "includeInConversionsRecommendation": false,
+      "conversionValueRecommendation": "no_fake_value_initially",
+      "categoryRecommendation": "CONTACT",
+      "attributionRecommendation": "Use as secondary contact-intent signal.",
+      "countingRecommendation": "ONE_PER_CLICK preferred; click does not confirm email sent.",
+      "biddingUse": "secondary_observation",
+      "ownerManualConfirmationRequirements": [
+        "Confirm email click remains observation-only.",
+        "Confirm GA4-Google Ads link state.",
+        "Confirm no fake values will be assigned.",
+        "Confirm no campaigns will be created during import apply."
+      ],
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "phone_click",
+      "conversionActionName": "CRBOX - Phone Click",
+      "group": "blocked",
+      "eligibleForFutureApply": false,
+      "finalGoNoGo": "no_go_blocked",
+      "conflictStatus": "no_existing_match",
+      "existingActionMatches": [],
+      "includeInConversionsRecommendation": false,
+      "conversionValueRecommendation": "no_fake_value_initially",
+      "categoryRecommendation": "PHONE_CALL_LEAD",
+      "attributionRecommendation": "Not applicable until call tracking exists.",
+      "countingRecommendation": "Do not import until call tracking verifies completed and qualified calls.",
+      "biddingUse": "blocked_until_call_tracking",
+      "ownerManualConfirmationRequirements": [
+        "Keep blocked until call tracking exists.",
+        "Confirm GA4-Google Ads link state.",
+        "Confirm no fake values will be assigned.",
+        "Confirm no campaigns will be created during import apply."
+      ],
+      "applyAllowed": false,
+      "executeNow": false
+    }
+  ],
+  "summary": {
+    "eligibleActionsCount": 6,
+    "blockedOrManualActionsCount": 3,
+    "duplicateConflictStatus": "same_event_existing_actions_require_mapping_review",
+    "existingConversionActionsCount": 5,
+    "applyAllowed": false,
+    "executeNow": false
+  },
+  "manualConfirmationsRequired": [
+    "Approve Google Ads account ID and MCC/login account.",
+    "Confirm GA4-Google Ads link status manually.",
+    "Review conversion goals state manually.",
+    "Confirm include-in-conversions-column settings before any apply.",
+    "Confirm no fake conversion values.",
+    "Confirm no campaigns, audiences, or remarketing lists are created in the future import apply phase.",
+    "GA4 link status remains requires_manual_confirmation.",
+    "Map or explicitly approve handling for existing action match on quote_request_submit_success.",
+    "Map or explicitly approve handling for existing action match on signup_success."
+  ],
+  "finalGoNoGoClassification": {
+    "execution": "no_go_review_only",
+    "rationale": "Phase 3F is final review only. Existing same-event actions and GA4 link state require human confirmation before any future apply.",
+    "canProceedToApplyAfterApproval": false
+  },
+  "recommendedNextPhase": "Phase 3G - Google Ads Controlled Import Apply Approval",
+  "safety": {
+    "ga4WritesMade": false,
+    "gtmWritesMade": false,
+    "gtmPublished": false,
+    "googleAdsTouched": false,
+    "googleAdsWritesMade": false,
+    "googleAdsConversionActionsCreated": false,
+    "googleAdsConversionsImported": false,
+    "googleAdsCampaignsCreated": false,
+    "metaTouched": false,
+    "runtimeFilesTouched": false,
+    "websiteRuntimeFilesTouched": false,
+    "secretsPrinted": false,
+    "tokensPrinted": false,
+    "piiPrinted": false,
+    "rawClickIdsPrinted": false,
+    "applyAllowed": false,
+    "executeNow": false
+  }
+}

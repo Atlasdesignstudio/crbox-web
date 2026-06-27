@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRBOX Google Ads Apply Payload Final Review</title>
+  <style>
+    :root { color-scheme: light; --ink:#1f2933; --muted:#5b6675; --line:#d8dee8; --bg:#f7f8fa; --panel:#fff; --good:#0f766e; --warn:#a16207; --bad:#b42318; --neutral:#475569; }
+    body { margin:0; font-family: Inter, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:32px 40px; background:#111827; color:#fff; }
+    header p { color:#d1d5db; max-width:980px; }
+    main { max-width:1180px; margin:0 auto; padding:28px 24px 48px; }
+    section { margin:0 0 28px; }
+    h1,h2,h3 { margin:0 0 10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .card,.note { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .chip { display:inline-block; border-radius:999px; padding:4px 8px; font-size:12px; font-weight:700; text-transform:uppercase; white-space:nowrap; }
+    .good { background:#ccfbf1; color:var(--good); }
+    .warn { background:#fef3c7; color:var(--warn); }
+    .bad { background:#fee2e2; color:var(--bad); }
+    .neutral { background:#e2e8f0; color:var(--neutral); }
+    dl { display:grid; grid-template-columns:130px 1fr; gap:8px 12px; margin:12px 0 0; }
+    dt { color:var(--muted); font-size:13px; }
+    dd { margin:0; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    footer { padding:24px 40px; color:var(--muted); border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CRBOX Google Ads Apply Payload Final Review</h1>
+    <p>Phase 3F review-only artifact. No Google Ads changes are made. applyAllowed=false and executeNow=false.</p>
+    <span class="chip warn">ready_for_apply_payload_final_review_with_mapping_required</span>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="card"><h2>Account</h2><p>CRBOX</p><p>read_success</p></div>
+      <div class="card"><h2>Existing Actions</h2><p>5</p><p>low_no_existing_name_matches</p></div>
+      <div class="card"><h2>Execution</h2><p>applyAllowed: false</p><p>executeNow: false</p></div>
+    </section>
+    <section>
+      <h2>Action Decisions</h2>
+      <div class="grid">
+    <article class="card">
+      <div class="card-head">
+        <h3>quote_request_submit_success</h3>
+        <span class="chip warn">go_for_human_mapping_review_no_apply</span>
+      </div>
+      <dl>
+        <dt>Conversion action</dt><dd>CRBOX - Quote Request Submitted</dd>
+        <dt>Conflict</dt><dd>same_event_existing_action_requires_mapping</dd>
+        <dt>Conversions column</dt><dd>true</dd>
+        <dt>Category</dt><dd>REQUEST_QUOTE</dd>
+        <dt>Value</dt><dd>no_fake_value_initially</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>signup_success</h3>
+        <span class="chip warn">go_for_human_mapping_review_no_apply</span>
+      </div>
+      <dl>
+        <dt>Conversion action</dt><dd>CRBOX - Signup Completed</dd>
+        <dt>Conflict</dt><dd>same_event_existing_action_requires_mapping</dd>
+        <dt>Conversions column</dt><dd>quality_dependent</dd>
+        <dt>Category</dt><dd>SIGNUP</dd>
+        <dt>Value</dt><dd>no_fake_value_initially</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>contact_form_submit_success</h3>
+        <span class="chip good">go_for_final_review_no_apply</span>
+      </div>
+      <dl>
+        <dt>Conversion action</dt><dd>CRBOX - Contact Form Submitted</dd>
+        <dt>Conflict</dt><dd>no_existing_match</dd>
+        <dt>Conversions column</dt><dd>false</dd>
+        <dt>Category</dt><dd>CONTACT</dd>
+        <dt>Value</dt><dd>no_fake_value_initially</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>calculator_result</h3>
+        <span class="chip good">go_for_final_review_no_apply</span>
+      </div>
+      <dl>
+        <dt>Conversion action</dt><dd>CRBOX - Calculator Result Generated</dd>
+        <dt>Conflict</dt><dd>no_existing_match</dd>
+        <dt>Conversions column</dt><dd>false</dd>
+        <dt>Category</dt><dd>DEFAULT</dd>
+        <dt>Value</dt><dd>no_fake_value_initially</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>whatsapp_click</h3>
+        <span class="chip good">go_for_final_review_no_apply</span>
+      </div>
+      <dl>
+        <dt>Conversion action</dt><dd>CRBOX - WhatsApp Click</dd>
+        <dt>Conflict</dt><dd>no_existing_match</dd>
+        <dt>Conversions column</dt><dd>false</dd>
+        <dt>Category</dt><dd>CONTACT</dd>
+        <dt>Value</dt><dd>no_fake_value_initially</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>email_click</h3>
+        <span class="chip good">go_for_final_review_no_apply</span>
+      </div>
+      <dl>
+        <dt>Conversion action</dt><dd>CRBOX - Email Click</dd>
+        <dt>Conflict</dt><dd>no_existing_match</dd>
+        <dt>Conversions column</dt><dd>false</dd>
+        <dt>Category</dt><dd>CONTACT</dd>
+        <dt>Value</dt><dd>no_fake_value_initially</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>phone_click</h3>
+        <span class="chip bad">no_go_blocked</span>
+      </div>
+      <dl>
+        <dt>Conversion action</dt><dd>CRBOX - Phone Click</dd>
+        <dt>Conflict</dt><dd>no_existing_match</dd>
+        <dt>Conversions column</dt><dd>false</dd>
+        <dt>Category</dt><dd>PHONE_CALL_LEAD</dd>
+        <dt>Value</dt><dd>no_fake_value_initially</dd>
+      </dl>
+    </article></div>
+    </section>
+    <section>
+      <h2>Manual Confirmations</h2>
+      <div class="note"><ul><li>Approve Google Ads account ID and MCC/login account.</li><li>Confirm GA4-Google Ads link status manually.</li><li>Review conversion goals state manually.</li><li>Confirm include-in-conversions-column settings before any apply.</li><li>Confirm no fake conversion values.</li><li>Confirm no campaigns, audiences, or remarketing lists are created in the future import apply phase.</li><li>GA4 link status remains requires_manual_confirmation.</li><li>Map or explicitly approve handling for existing action match on quote_request_submit_success.</li><li>Map or explicitly approve handling for existing action match on signup_success.</li></ul></div>
+    </section>
+    <section>
+      <h2>Safety</h2>
+      <div class="note"><ul>
+        <li>No Google Ads writes.</li>
+        <li>No conversion actions created or imported.</li>
+        <li>No campaigns created.</li>
+        <li>No GA4, GTM, Meta, or runtime changes.</li>
+        <li>No secrets, tokens, PII, or raw click IDs printed.</li>
+      </ul></div>
+    </section>
+  </main>
+  <footer>Generated 2026-06-27T23:35:29.296Z. Recommended next phase: Phase 3G - Google Ads Controlled Import Apply Approval.</footer>
+</body>
+</html>
