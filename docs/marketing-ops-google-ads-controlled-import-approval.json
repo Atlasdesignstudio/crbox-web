@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-06-27T23:46:25.759Z",
+  "phase": "3G",
+  "mode": "google_ads_controlled_import_apply_approval_only",
+  "sourceArtifacts": [
+    "docs/marketing-ops-google-ads-apply-payload-final-review.json",
+    "docs/marketing-ops-google-ads-account-preflight.json",
+    "docs/marketing-ops-google-ads-import-payload-review.json",
+    "docs/marketing-ops-google-ads-import-planning.json",
+    "docs/marketing-ops-paid-media-conversion-map.json"
+  ],
+  "sourceArtifactAvailability": [
+    {
+      "path": "docs/marketing-ops-google-ads-apply-payload-final-review.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-account-preflight.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-import-payload-review.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-import-planning.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-paid-media-conversion-map.json",
+      "available": true,
+      "requiredForStatus": true
+    }
+  ],
+  "sourceStatus": {
+    "phase3FApplyPayloadFinalReview": "ready_for_apply_payload_final_review_with_mapping_required",
+    "phase3FApplyAllowed": false,
+    "phase3FExecuteNow": false,
+    "phase3EAccountPreflight": "read_only_preflight_pass_with_findings",
+    "phase3EImportReadiness": "manual_confirmation_required",
+    "phase3DPayloadReview": "ready_for_payload_review_with_manual_prerequisites",
+    "phase3CGoogleAdsImportPlanning": "ready_for_google_ads_import_planning_with_limitations",
+    "phase3BConversionMap": "ready_for_import_planning_with_limitations"
+  },
+  "overallStatus": "approval_gate_ready_mapping_review_required",
+  "applyAllowed": false,
+  "executeNow": false,
+  "accountContext": {
+    "descriptiveName": "CRBOX",
+    "existingConversionActionsCount": 5,
+    "duplicateRisk": "same_event_existing_actions_require_mapping_review",
+    "ga4LinkStatus": "requires_manual_confirmation",
+    "autoTaggingStatus": "checked",
+    "importReadinessClassification": "manual_confirmation_required"
+  },
+  "approvalGateSummary": {
+    "actionsApprovedForFutureApply": 4,
+    "actionsBlocked": 1,
+    "actionsRequiringMappingReview": 2,
+    "duplicateConflictStatus": "same_event_existing_actions_require_mapping_review",
+    "manualConfirmationsRequired": 21
+  },
+  "plannedConversionActionApprovals": [
+    {
+      "eventName": "quote_request_submit_success",
+      "proposedActionName": "CRBOX - Quote Request Submitted",
+      "eventSource": "GA4",
+      "recommendation": "primary",
+      "includeInConversionsRecommendation": true,
+      "existingConflictOrMappingRequirement": "same_event_existing_action_requires_mapping",
+      "existingActionMatches": [
+        {
+          "id": "7651188691",
+          "name": "CRBOX Website (web) quote_request_submit_success",
+          "status": "HIDDEN",
+          "type": "GOOGLE_ANALYTICS_4_CUSTOM",
+          "category": "REQUEST_QUOTE",
+          "includeInConversionsMetric": false,
+          "primaryForGoal": false,
+          "ownerCustomer": "144...5096"
+        }
+      ],
+      "futureApplyDisposition": "map_existing_action_before_apply",
+      "manualApprovalStatusRequired": "requires_mapping_review_approval",
+      "riskLevel": "medium_duplicate_risk_until_mapped",
+      "finalGoNoGoStatus": "no_go_until_mapping_review_approved",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "signup_success",
+      "proposedActionName": "CRBOX - Signup Completed",
+      "eventSource": "GA4",
+      "recommendation": "primary_quality_dependent",
+      "includeInConversionsRecommendation": "quality_dependent",
+      "existingConflictOrMappingRequirement": "same_event_existing_action_requires_mapping",
+      "existingActionMatches": [
+        {
+          "id": "7651188688",
+          "name": "CRBOX Website (web) signup_success",
+          "status": "HIDDEN",
+          "type": "GOOGLE_ANALYTICS_4_CUSTOM",
+          "category": "PAGE_VIEW",
+          "includeInConversionsMetric": false,
+          "primaryForGoal": false,
+          "ownerCustomer": "144...5096"
+        }
+      ],
+      "futureApplyDisposition": "map_existing_action_before_apply",
+      "manualApprovalStatusRequired": "requires_mapping_review_approval",
+      "riskLevel": "medium_duplicate_risk_until_mapped",
+      "finalGoNoGoStatus": "no_go_until_mapping_review_approved",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "contact_form_submit_success",
+      "proposedActionName": "CRBOX - Contact Form Submitted",
+      "eventSource": "GA4",
+      "recommendation": "secondary_observation",
+      "includeInConversionsRecommendation": false,
+      "existingConflictOrMappingRequirement": "no_existing_match",
+      "existingActionMatches": [],
+      "futureApplyDisposition": "create_or_import_as_secondary_observation_after_approval",
+      "manualApprovalStatusRequired": "requires_secondary_observation_approval",
+      "riskLevel": "medium_if_used_for_bidding",
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "calculator_result",
+      "proposedActionName": "CRBOX - Calculator Result Generated",
+      "eventSource": "GA4",
+      "recommendation": "secondary_observation",
+      "includeInConversionsRecommendation": false,
+      "existingConflictOrMappingRequirement": "no_existing_match",
+      "existingActionMatches": [],
+      "futureApplyDisposition": "create_or_import_as_secondary_observation_after_approval",
+      "manualApprovalStatusRequired": "requires_secondary_observation_approval",
+      "riskLevel": "medium_if_used_for_bidding",
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "whatsapp_click",
+      "proposedActionName": "CRBOX - WhatsApp Click",
+      "eventSource": "GA4",
+      "recommendation": "secondary_observation",
+      "includeInConversionsRecommendation": false,
+      "existingConflictOrMappingRequirement": "no_existing_match",
+      "existingActionMatches": [],
+      "futureApplyDisposition": "create_or_import_as_secondary_observation_after_approval",
+      "manualApprovalStatusRequired": "requires_secondary_observation_approval",
+      "riskLevel": "medium_if_used_for_bidding",
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "email_click",
+      "proposedActionName": "CRBOX - Email Click",
+      "eventSource": "GA4",
+      "recommendation": "secondary_observation",
+      "includeInConversionsRecommendation": false,
+      "existingConflictOrMappingRequirement": "no_existing_match",
+      "existingActionMatches": [],
+      "futureApplyDisposition": "create_or_import_as_secondary_observation_after_approval",
+      "manualApprovalStatusRequired": "requires_secondary_observation_approval",
+      "riskLevel": "medium_if_used_for_bidding",
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "phone_click",
+      "proposedActionName": "CRBOX - Phone Click",
+      "eventSource": "GA4",
+      "recommendation": "blocked",
+      "includeInConversionsRecommendation": false,
+      "existingConflictOrMappingRequirement": "no_existing_match",
+      "existingActionMatches": [],
+      "futureApplyDisposition": "block",
+      "manualApprovalStatusRequired": "blocked_until_call_tracking",
+      "riskLevel": "high_if_unblocked_without_call_tracking",
+      "finalGoNoGoStatus": "no_go_blocked",
+      "applyAllowed": false,
+      "executeNow": false
+    }
+  ],
+  "manualConfirmationsRequired": [
+    "Business owner must approve Phase 3G before any later controlled apply phase.",
+    "GA4-Google Ads link status must be manually confirmed.",
+    "Conversion goals state must be reviewed manually.",
+    "Existing quote_request_submit_success action must be mapped/reused or explicitly approved before any creation/import.",
+    "Existing signup_success action must be mapped/reused or explicitly approved before any creation/import.",
+    "signup_success quality handling must be approved before inclusion in the conversions column.",
+    "Secondary conversions must remain observation-only unless explicitly approved otherwise.",
+    "phone_click must remain blocked until call tracking exists.",
+    "No fake conversion values may be assigned.",
+    "Auto-tagging state has been checked and should be preserved.",
+    "Approve Google Ads account ID and MCC/login account.",
+    "Confirm GA4-Google Ads link status manually.",
+    "Review conversion goals state manually.",
+    "Confirm include-in-conversions-column settings before any apply.",
+    "Confirm no fake conversion values.",
+    "Confirm no campaigns, audiences, or remarketing lists are created in the future import apply phase.",
+    "GA4 link status remains requires_manual_confirmation.",
+    "Map or explicitly approve handling for existing action match on quote_request_submit_success.",
+    "Map or explicitly approve handling for existing action match on signup_success.",
+    "quote_request_submit_success requires explicit mapping decision for existing action: CRBOX Website (web) quote_request_submit_success.",
+    "signup_success requires explicit mapping decision for existing action: CRBOX Website (web) signup_success."
+  ],
+  "keyBlockingFindings": [
+    "quote_request_submit_success has an existing same-event Google Ads/GA4 action and requires mapping review before any create/import.",
+    "signup_success has an existing same-event Google Ads/GA4 action and requires mapping review before any create/import.",
+    "phone_click remains blocked until call tracking exists.",
+    "GA4 link status remains requires_manual_confirmation."
+  ],
+  "finalApprovalBoundary": {
+    "applyAllowed": false,
+    "executeNow": false,
+    "approvalOnly": true,
+    "futureApplyRequiresSeparateExplicitApproval": true
+  },
+  "recommendedNextPhase": "Phase 3H - Google Ads Controlled Import Apply Execution",
+  "safety": {
+    "ga4WritesMade": false,
+    "gtmWritesMade": false,
+    "gtmPublished": false,
+    "googleAdsTouched": false,
+    "googleAdsWritesMade": false,
+    "googleAdsConversionActionsCreated": false,
+    "googleAdsConversionsImported": false,
+    "googleAdsCampaignsCreated": false,
+    "metaTouched": false,
+    "runtimeFilesTouched": false,
+    "websiteRuntimeFilesTouched": false,
+    "secretsPrinted": false,
+    "tokensPrinted": false,
+    "piiPrinted": false,
+    "rawClickIdsPrinted": false,
+    "applyAllowed": false,
+    "executeNow": false
+  }
+}

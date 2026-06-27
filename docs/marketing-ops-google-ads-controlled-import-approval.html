@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRBOX Google Ads Controlled Import Apply Approval</title>
+  <style>
+    :root { --ink:#17202a; --muted:#5f6b7a; --line:#d9e0ea; --bg:#f6f8fb; --panel:#fff; --good:#0f766e; --warn:#a16207; --bad:#b42318; --neutral:#475569; }
+    body { margin:0; font-family: Inter, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:32px 40px; background:#101827; color:#fff; }
+    header p { max-width:960px; color:#d5dbe5; }
+    main { max-width:1180px; margin:0 auto; padding:28px 24px 48px; }
+    section { margin-bottom:28px; }
+    h1,h2,h3 { margin:0 0 10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .card,.note { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .card-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .chip { display:inline-block; border-radius:999px; padding:4px 8px; font-size:12px; font-weight:700; text-transform:uppercase; white-space:nowrap; }
+    .good { background:#ccfbf1; color:var(--good); }
+    .warn { background:#fef3c7; color:var(--warn); }
+    .bad { background:#fee2e2; color:var(--bad); }
+    .neutral { background:#e2e8f0; color:var(--neutral); }
+    dl { display:grid; grid-template-columns:110px 1fr; gap:8px 12px; margin:12px 0 0; }
+    dt { color:var(--muted); font-size:13px; }
+    dd { margin:0; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    footer { padding:24px 40px; border-top:1px solid var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CRBOX Google Ads Controlled Import Apply Approval</h1>
+    <p>Phase 3G approval-only gate. No Google Ads writes are performed. applyAllowed=false and executeNow=false.</p>
+    <span class="chip warn">approval_gate_ready_mapping_review_required</span>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="card"><h2>Approved for Future Apply</h2><p>4</p></div>
+      <div class="card"><h2>Mapping Review</h2><p>2</p></div>
+      <div class="card"><h2>Blocked</h2><p>1</p></div>
+    </section>
+    <section>
+      <h2>Approval Decisions</h2>
+      <div class="grid">
+    <article class="card">
+      <div class="card-head">
+        <h3>quote_request_submit_success</h3>
+        <span class="chip bad">no_go_until_mapping_review_approved</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Quote Request Submitted</dd>
+        <dt>Disposition</dt><dd>map_existing_action_before_apply</dd>
+        <dt>Mapping</dt><dd>same_event_existing_action_requires_mapping</dd>
+        <dt>Risk</dt><dd>medium_duplicate_risk_until_mapped</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>signup_success</h3>
+        <span class="chip bad">no_go_until_mapping_review_approved</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Signup Completed</dd>
+        <dt>Disposition</dt><dd>map_existing_action_before_apply</dd>
+        <dt>Mapping</dt><dd>same_event_existing_action_requires_mapping</dd>
+        <dt>Risk</dt><dd>medium_duplicate_risk_until_mapped</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>contact_form_submit_success</h3>
+        <span class="chip warn">go_after_manual_approval_no_apply_now</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Contact Form Submitted</dd>
+        <dt>Disposition</dt><dd>create_or_import_as_secondary_observation_after_approval</dd>
+        <dt>Mapping</dt><dd>no_existing_match</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>calculator_result</h3>
+        <span class="chip warn">go_after_manual_approval_no_apply_now</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Calculator Result Generated</dd>
+        <dt>Disposition</dt><dd>create_or_import_as_secondary_observation_after_approval</dd>
+        <dt>Mapping</dt><dd>no_existing_match</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>whatsapp_click</h3>
+        <span class="chip warn">go_after_manual_approval_no_apply_now</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - WhatsApp Click</dd>
+        <dt>Disposition</dt><dd>create_or_import_as_secondary_observation_after_approval</dd>
+        <dt>Mapping</dt><dd>no_existing_match</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>email_click</h3>
+        <span class="chip warn">go_after_manual_approval_no_apply_now</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Email Click</dd>
+        <dt>Disposition</dt><dd>create_or_import_as_secondary_observation_after_approval</dd>
+        <dt>Mapping</dt><dd>no_existing_match</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>phone_click</h3>
+        <span class="chip bad">no_go_blocked</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Phone Click</dd>
+        <dt>Disposition</dt><dd>block</dd>
+        <dt>Mapping</dt><dd>no_existing_match</dd>
+        <dt>Risk</dt><dd>high_if_unblocked_without_call_tracking</dd>
+      </dl>
+    </article></div>
+    </section>
+    <section>
+      <h2>Manual Confirmations</h2>
+      <div class="note"><ul><li>Business owner must approve Phase 3G before any later controlled apply phase.</li><li>GA4-Google Ads link status must be manually confirmed.</li><li>Conversion goals state must be reviewed manually.</li><li>Existing quote_request_submit_success action must be mapped/reused or explicitly approved before any creation/import.</li><li>Existing signup_success action must be mapped/reused or explicitly approved before any creation/import.</li><li>signup_success quality handling must be approved before inclusion in the conversions column.</li><li>Secondary conversions must remain observation-only unless explicitly approved otherwise.</li><li>phone_click must remain blocked until call tracking exists.</li><li>No fake conversion values may be assigned.</li><li>Auto-tagging state has been checked and should be preserved.</li><li>Approve Google Ads account ID and MCC/login account.</li><li>Confirm GA4-Google Ads link status manually.</li><li>Review conversion goals state manually.</li><li>Confirm include-in-conversions-column settings before any apply.</li><li>Confirm no fake conversion values.</li><li>Confirm no campaigns, audiences, or remarketing lists are created in the future import apply phase.</li><li>GA4 link status remains requires_manual_confirmation.</li><li>Map or explicitly approve handling for existing action match on quote_request_submit_success.</li><li>Map or explicitly approve handling for existing action match on signup_success.</li><li>quote_request_submit_success requires explicit mapping decision for existing action: CRBOX Website (web) quote_request_submit_success.</li><li>signup_success requires explicit mapping decision for existing action: CRBOX Website (web) signup_success.</li></ul></div>
+    </section>
+    <section>
+      <h2>Safety</h2>
+      <div class="note"><ul>
+        <li>No Google Ads writes.</li>
+        <li>No conversions created/imported.</li>
+        <li>No campaigns created.</li>
+        <li>No GA4, GTM, Meta, or runtime changes.</li>
+        <li>No secrets, tokens, PII, or raw click IDs printed.</li>
+      </ul></div>
+    </section>
+  </main>
+  <footer>Generated 2026-06-27T23:46:25.759Z. Recommended next phase: Phase 3H - Google Ads Controlled Import Apply Execution.</footer>
+</body>
+</html>
