@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRBOX Google Ads Manual Mapping Decision Review</title>
+  <style>
+    :root { --ink:#17202a; --muted:#5f6b7a; --line:#d9e0ea; --bg:#f6f8fb; --panel:#fff; --good:#0f766e; --warn:#a16207; --bad:#b42318; --neutral:#475569; }
+    body { margin:0; font-family: Inter, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:32px 40px; background:#101827; color:#fff; }
+    header p { color:#d5dbe5; max-width:960px; }
+    main { max-width:1180px; margin:0 auto; padding:28px 24px 48px; }
+    section { margin-bottom:28px; }
+    h1,h2,h3 { margin:0 0 10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card,.note { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .card-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    .chip { display:inline-block; border-radius:999px; padding:4px 8px; font-size:12px; font-weight:700; text-transform:uppercase; white-space:nowrap; }
+    .good { background:#ccfbf1; color:var(--good); }
+    .warn { background:#fef3c7; color:var(--warn); }
+    .bad { background:#fee2e2; color:var(--bad); }
+    .neutral { background:#e2e8f0; color:var(--neutral); }
+    dl { display:grid; grid-template-columns:90px 1fr; gap:8px 12px; margin:12px 0 0; }
+    dt { color:var(--muted); font-size:13px; }
+    dd { margin:0; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    footer { padding:24px 40px; border-top:1px solid var(--line); color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CRBOX Google Ads Manual Mapping Decision Review</h1>
+    <p>Phase 3G-Review human decision artifact. No Google Ads writes are performed. applyAllowed=false and executeNow=false.</p>
+    <span class="chip warn">owner_mapping_decisions_recorded_pre_execution</span>
+  </header>
+  <main>
+    <section class="grid">
+      <div class="card"><h2>Reuse / Map Approved</h2><p>2</p></div>
+      <div class="card"><h2>Secondary Creates Approved</h2><p>4</p></div>
+      <div class="card"><h2>Blocked</h2><p>1</p></div>
+    </section>
+    <section>
+      <h2>Manual Decision Table</h2>
+      <div class="grid">
+    <article class="card">
+      <div class="card-head">
+        <h3>quote_request_submit_success</h3>
+        <span class="chip warn">reuse_or_map_existing</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Quote Request Submitted</dd>
+        <dt>Existing</dt><dd>CRBOX Website (web) quote_request_submit_success</dd>
+        <dt>Risk</dt><dd>medium_duplicate_risk_until_mapped</dd>
+        <dt>Approved</dt><dd>APPROVE_REUSE_EXISTING_AS_PRIMARY</dd>
+        <dt>Decision</dt><dd>Use/map the existing action as the canonical quote lead conversion. Do not create a duplicate.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>signup_success</h3>
+        <span class="chip warn">reuse_or_map_existing</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Signup Completed</dd>
+        <dt>Existing</dt><dd>CRBOX Website (web) signup_success</dd>
+        <dt>Risk</dt><dd>medium_duplicate_risk_until_mapped</dd>
+        <dt>Approved</dt><dd>APPROVE_REUSE_EXISTING_QUALITY_PENDING</dd>
+        <dt>Decision</dt><dd>Use/map the existing action. Do not create a duplicate. Keep conversions-column inclusion quality-dependent and avoid primary bidding until signup quality is confirmed.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>contact_form_submit_success</h3>
+        <span class="chip good">create_new_after_approval</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Contact Form Submitted</dd>
+        <dt>Existing</dt><dd>none</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+        <dt>Approved</dt><dd>APPROVE_CREATE_SECONDARY_EXCLUDED</dd>
+        <dt>Decision</dt><dd>Create/import only as secondary observation and exclude from conversions column initially.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>calculator_result</h3>
+        <span class="chip good">create_new_after_approval</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Calculator Result Generated</dd>
+        <dt>Existing</dt><dd>none</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+        <dt>Approved</dt><dd>APPROVE_CREATE_SECONDARY_EXCLUDED</dd>
+        <dt>Decision</dt><dd>Create/import only as secondary observation and exclude from conversions column initially.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>whatsapp_click</h3>
+        <span class="chip good">create_new_after_approval</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - WhatsApp Click</dd>
+        <dt>Existing</dt><dd>none</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+        <dt>Approved</dt><dd>APPROVE_CREATE_SECONDARY_EXCLUDED</dd>
+        <dt>Decision</dt><dd>Create/import only as secondary observation and exclude from conversions column initially.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>email_click</h3>
+        <span class="chip good">create_new_after_approval</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Email Click</dd>
+        <dt>Existing</dt><dd>none</dd>
+        <dt>Risk</dt><dd>medium_if_used_for_bidding</dd>
+        <dt>Approved</dt><dd>APPROVE_CREATE_SECONDARY_EXCLUDED</dd>
+        <dt>Decision</dt><dd>Create/import only as secondary observation and exclude from conversions column initially.</dd>
+      </dl>
+    </article>
+    <article class="card">
+      <div class="card-head">
+        <h3>phone_click</h3>
+        <span class="chip bad">block</span>
+      </div>
+      <dl>
+        <dt>Action</dt><dd>CRBOX - Phone Click</dd>
+        <dt>Existing</dt><dd>none</dd>
+        <dt>Risk</dt><dd>high_if_unblocked_without_call_tracking</dd>
+        <dt>Approved</dt><dd>KEEP_BLOCKED</dd>
+        <dt>Decision</dt><dd>Keep blocked until call tracking confirms completed and qualified calls.</dd>
+      </dl>
+    </article></div>
+    </section>
+    <section>
+      <h2>Required Mapping Decisions</h2>
+      <div class="note"><ul>
+        <li>Owner must decide whether to reuse/map the existing hidden GA4 imported action &quot;CRBOX Website (web) quote_request_submit_success&quot; as the canonical quote lead conversion, or explicitly approve a separate new action. Do not create a duplicate by default.</li>
+        <li>Owner must decide whether to reuse/map the existing hidden GA4 imported action &quot;CRBOX Website (web) signup_success&quot; and whether signup quality is strong enough for conversions-column inclusion. Do not create a duplicate by default.</li>
+      </ul></div>
+    </section>
+    <section>
+      <h2>Safety</h2>
+      <div class="note"><ul>
+        <li>No Google Ads writes.</li>
+        <li>No conversions created/imported.</li>
+        <li>No campaigns created.</li>
+        <li>No GA4, GTM, Meta, or runtime changes.</li>
+        <li>No secrets, tokens, PII, or raw click IDs printed.</li>
+      </ul></div>
+    </section>
+  </main>
+  <footer>Generated 2026-06-28T00:33:00.482Z. Proceed to Phase 3H dry-run/apply-plan review only. Do not execute Google Ads writes until separately approved.</footer>
+</body>
+</html>

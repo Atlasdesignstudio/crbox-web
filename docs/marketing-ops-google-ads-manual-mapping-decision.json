@@ -1,0 +1,334 @@
+{
+  "generatedAt": "2026-06-28T00:33:00.482Z",
+  "phase": "3G-Review",
+  "mode": "google_ads_manual_mapping_decision_review_only",
+  "sourceArtifacts": [
+    "docs/marketing-ops-google-ads-controlled-import-approval.json",
+    "docs/marketing-ops-google-ads-apply-payload-final-review.json",
+    "docs/marketing-ops-google-ads-account-preflight.json"
+  ],
+  "sourceArtifactAvailability": [
+    {
+      "path": "docs/marketing-ops-google-ads-controlled-import-approval.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-apply-payload-final-review.json",
+      "available": true,
+      "requiredForStatus": true
+    },
+    {
+      "path": "docs/marketing-ops-google-ads-account-preflight.json",
+      "available": true,
+      "requiredForStatus": true
+    }
+  ],
+  "overallStatus": "owner_mapping_decisions_recorded_pre_execution",
+  "applyAllowed": false,
+  "executeNow": false,
+  "accountContext": {
+    "descriptiveName": "CRBOX",
+    "existingConversionActionsCount": 5,
+    "ga4LinkStatus": "requires_manual_confirmation",
+    "importReadinessClassification": "manual_confirmation_required"
+  },
+  "manualDecisionSummary": {
+    "actionsRecommendedToReuseOrMap": 2,
+    "actionsRecommendedToCreate": 4,
+    "actionsBlocked": 1,
+    "approvedReuseOrMapCount": 2,
+    "approvedCreateSecondaryExcludedCount": 4,
+    "approvedBlockedCount": 1,
+    "manualDecisionsStillRequired": 0,
+    "mappingReviewRequiredFor": [
+      "quote_request_submit_success",
+      "signup_success"
+    ],
+    "ownerDecisionsRecordedFor": [
+      "quote_request_submit_success",
+      "signup_success",
+      "contact_form_submit_success",
+      "calculator_result",
+      "whatsapp_click",
+      "email_click",
+      "phone_click"
+    ]
+  },
+  "decisionTable": [
+    {
+      "eventName": "quote_request_submit_success",
+      "proposedGoogleAdsActionName": "CRBOX - Quote Request Submitted",
+      "role": "primary",
+      "eventSource": "GA4",
+      "existingMatchingConversionAction": [
+        {
+          "id": "7651188691",
+          "name": "CRBOX Website (web) quote_request_submit_success",
+          "status": "HIDDEN",
+          "type": "GOOGLE_ANALYTICS_4_CUSTOM",
+          "category": "REQUEST_QUOTE",
+          "includeInConversionsMetric": false
+        }
+      ],
+      "conflictMappingStatus": "same_event_existing_action_requires_mapping",
+      "recommendation": "reuse_or_map_existing",
+      "includeInConversionsRecommendation": true,
+      "riskLevel": "medium_duplicate_risk_until_mapped",
+      "exactManualDecisionNeededFromOwner": "Owner must decide whether to reuse/map the existing hidden GA4 imported action \"CRBOX Website (web) quote_request_submit_success\" as the canonical quote lead conversion, or explicitly approve a separate new action. Do not create a duplicate by default.",
+      "ownerApprovedDecision": {
+        "decision": "APPROVE_REUSE_EXISTING_AS_PRIMARY",
+        "approvedDisposition": "reuse_existing_as_primary",
+        "approvedAction": "CRBOX Website (web) quote_request_submit_success",
+        "createDuplicate": false,
+        "conversionColumn": true,
+        "ownerDecisionSummary": "Use/map the existing action as the canonical quote lead conversion. Do not create a duplicate."
+      },
+      "ownerDecisionRecorded": true,
+      "finalGoNoGoStatus": "no_go_until_mapping_review_approved",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "signup_success",
+      "proposedGoogleAdsActionName": "CRBOX - Signup Completed",
+      "role": "primary_quality_dependent",
+      "eventSource": "GA4",
+      "existingMatchingConversionAction": [
+        {
+          "id": "7651188688",
+          "name": "CRBOX Website (web) signup_success",
+          "status": "HIDDEN",
+          "type": "GOOGLE_ANALYTICS_4_CUSTOM",
+          "category": "PAGE_VIEW",
+          "includeInConversionsMetric": false
+        }
+      ],
+      "conflictMappingStatus": "same_event_existing_action_requires_mapping",
+      "recommendation": "reuse_or_map_existing",
+      "includeInConversionsRecommendation": "quality_dependent",
+      "riskLevel": "medium_duplicate_risk_until_mapped",
+      "exactManualDecisionNeededFromOwner": "Owner must decide whether to reuse/map the existing hidden GA4 imported action \"CRBOX Website (web) signup_success\" and whether signup quality is strong enough for conversions-column inclusion. Do not create a duplicate by default.",
+      "ownerApprovedDecision": {
+        "decision": "APPROVE_REUSE_EXISTING_QUALITY_PENDING",
+        "approvedDisposition": "reuse_existing_quality_pending",
+        "approvedAction": "CRBOX Website (web) signup_success",
+        "createDuplicate": false,
+        "conversionColumn": "quality_dependent_not_primary_bidding_until_quality_confirmed",
+        "ownerDecisionSummary": "Use/map the existing action. Do not create a duplicate. Keep conversions-column inclusion quality-dependent and avoid primary bidding until signup quality is confirmed."
+      },
+      "ownerDecisionRecorded": true,
+      "finalGoNoGoStatus": "no_go_until_mapping_review_approved",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "contact_form_submit_success",
+      "proposedGoogleAdsActionName": "CRBOX - Contact Form Submitted",
+      "role": "secondary",
+      "eventSource": "GA4",
+      "existingMatchingConversionAction": [],
+      "conflictMappingStatus": "no_existing_match",
+      "recommendation": "create_new_after_approval",
+      "includeInConversionsRecommendation": false,
+      "riskLevel": "medium_if_used_for_bidding",
+      "exactManualDecisionNeededFromOwner": "Owner must approve future secondary-observation creation/import and confirm it remains excluded from primary bidding and the conversions column initially.",
+      "ownerApprovedDecision": {
+        "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+        "approvedDisposition": "create_secondary_excluded",
+        "approvedAction": "CRBOX - Contact Form Submitted",
+        "createDuplicate": false,
+        "conversionColumn": false,
+        "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+      },
+      "ownerDecisionRecorded": true,
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "calculator_result",
+      "proposedGoogleAdsActionName": "CRBOX - Calculator Result Generated",
+      "role": "secondary",
+      "eventSource": "GA4",
+      "existingMatchingConversionAction": [],
+      "conflictMappingStatus": "no_existing_match",
+      "recommendation": "create_new_after_approval",
+      "includeInConversionsRecommendation": false,
+      "riskLevel": "medium_if_used_for_bidding",
+      "exactManualDecisionNeededFromOwner": "Owner must approve future secondary-observation creation/import and confirm it remains excluded from primary bidding and the conversions column initially.",
+      "ownerApprovedDecision": {
+        "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+        "approvedDisposition": "create_secondary_excluded",
+        "approvedAction": "CRBOX - Calculator Result Generated",
+        "createDuplicate": false,
+        "conversionColumn": false,
+        "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+      },
+      "ownerDecisionRecorded": true,
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "whatsapp_click",
+      "proposedGoogleAdsActionName": "CRBOX - WhatsApp Click",
+      "role": "secondary",
+      "eventSource": "GA4",
+      "existingMatchingConversionAction": [],
+      "conflictMappingStatus": "no_existing_match",
+      "recommendation": "create_new_after_approval",
+      "includeInConversionsRecommendation": false,
+      "riskLevel": "medium_if_used_for_bidding",
+      "exactManualDecisionNeededFromOwner": "Owner must approve future secondary-observation creation/import and confirm it remains excluded from primary bidding and the conversions column initially.",
+      "ownerApprovedDecision": {
+        "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+        "approvedDisposition": "create_secondary_excluded",
+        "approvedAction": "CRBOX - WhatsApp Click",
+        "createDuplicate": false,
+        "conversionColumn": false,
+        "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+      },
+      "ownerDecisionRecorded": true,
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "email_click",
+      "proposedGoogleAdsActionName": "CRBOX - Email Click",
+      "role": "secondary",
+      "eventSource": "GA4",
+      "existingMatchingConversionAction": [],
+      "conflictMappingStatus": "no_existing_match",
+      "recommendation": "create_new_after_approval",
+      "includeInConversionsRecommendation": false,
+      "riskLevel": "medium_if_used_for_bidding",
+      "exactManualDecisionNeededFromOwner": "Owner must approve future secondary-observation creation/import and confirm it remains excluded from primary bidding and the conversions column initially.",
+      "ownerApprovedDecision": {
+        "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+        "approvedDisposition": "create_secondary_excluded",
+        "approvedAction": "CRBOX - Email Click",
+        "createDuplicate": false,
+        "conversionColumn": false,
+        "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+      },
+      "ownerDecisionRecorded": true,
+      "finalGoNoGoStatus": "go_after_manual_approval_no_apply_now",
+      "applyAllowed": false,
+      "executeNow": false
+    },
+    {
+      "eventName": "phone_click",
+      "proposedGoogleAdsActionName": "CRBOX - Phone Click",
+      "role": "blocked",
+      "eventSource": "GA4",
+      "existingMatchingConversionAction": [],
+      "conflictMappingStatus": "no_existing_match",
+      "recommendation": "block",
+      "includeInConversionsRecommendation": false,
+      "riskLevel": "high_if_unblocked_without_call_tracking",
+      "exactManualDecisionNeededFromOwner": "Owner must keep blocked until call tracking confirms completed and qualified calls.",
+      "ownerApprovedDecision": {
+        "decision": "KEEP_BLOCKED",
+        "approvedDisposition": "blocked_until_call_tracking",
+        "approvedAction": "CRBOX - Phone Click",
+        "createDuplicate": false,
+        "conversionColumn": false,
+        "ownerDecisionSummary": "Keep blocked until call tracking confirms completed and qualified calls."
+      },
+      "ownerDecisionRecorded": true,
+      "finalGoNoGoStatus": "no_go_blocked",
+      "applyAllowed": false,
+      "executeNow": false
+    }
+  ],
+  "ownerApprovedDecisions": {
+    "quote_request_submit_success": {
+      "decision": "APPROVE_REUSE_EXISTING_AS_PRIMARY",
+      "approvedDisposition": "reuse_existing_as_primary",
+      "approvedAction": "CRBOX Website (web) quote_request_submit_success",
+      "createDuplicate": false,
+      "conversionColumn": true,
+      "ownerDecisionSummary": "Use/map the existing action as the canonical quote lead conversion. Do not create a duplicate."
+    },
+    "signup_success": {
+      "decision": "APPROVE_REUSE_EXISTING_QUALITY_PENDING",
+      "approvedDisposition": "reuse_existing_quality_pending",
+      "approvedAction": "CRBOX Website (web) signup_success",
+      "createDuplicate": false,
+      "conversionColumn": "quality_dependent_not_primary_bidding_until_quality_confirmed",
+      "ownerDecisionSummary": "Use/map the existing action. Do not create a duplicate. Keep conversions-column inclusion quality-dependent and avoid primary bidding until signup quality is confirmed."
+    },
+    "contact_form_submit_success": {
+      "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+      "approvedDisposition": "create_secondary_excluded",
+      "approvedAction": "CRBOX - Contact Form Submitted",
+      "createDuplicate": false,
+      "conversionColumn": false,
+      "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+    },
+    "calculator_result": {
+      "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+      "approvedDisposition": "create_secondary_excluded",
+      "approvedAction": "CRBOX - Calculator Result Generated",
+      "createDuplicate": false,
+      "conversionColumn": false,
+      "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+    },
+    "whatsapp_click": {
+      "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+      "approvedDisposition": "create_secondary_excluded",
+      "approvedAction": "CRBOX - WhatsApp Click",
+      "createDuplicate": false,
+      "conversionColumn": false,
+      "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+    },
+    "email_click": {
+      "decision": "APPROVE_CREATE_SECONDARY_EXCLUDED",
+      "approvedDisposition": "create_secondary_excluded",
+      "approvedAction": "CRBOX - Email Click",
+      "createDuplicate": false,
+      "conversionColumn": false,
+      "ownerDecisionSummary": "Create/import only as secondary observation and exclude from conversions column initially."
+    },
+    "phone_click": {
+      "decision": "KEEP_BLOCKED",
+      "approvedDisposition": "blocked_until_call_tracking",
+      "approvedAction": "CRBOX - Phone Click",
+      "createDuplicate": false,
+      "conversionColumn": false,
+      "ownerDecisionSummary": "Keep blocked until call tracking confirms completed and qualified calls."
+    }
+  },
+  "preExecutionDecisionSummary": {
+    "phase3HExecuted": false,
+    "phase3HCanProceedToDryRunApplyPlanOnly": true,
+    "phase3HCanExecuteWritesNow": false,
+    "reason": "Owner decisions are recorded, but Phase 3H execution still requires a separate explicit approval and controlled apply workflow."
+  },
+  "specificMappingDecisions": {
+    "quote_request_submit_success": "Owner must decide whether to reuse/map the existing hidden GA4 imported action \"CRBOX Website (web) quote_request_submit_success\" as the canonical quote lead conversion, or explicitly approve a separate new action. Do not create a duplicate by default.",
+    "signup_success": "Owner must decide whether to reuse/map the existing hidden GA4 imported action \"CRBOX Website (web) signup_success\" and whether signup quality is strong enough for conversions-column inclusion. Do not create a duplicate by default."
+  },
+  "recommendedNextStep": "Proceed to Phase 3H dry-run/apply-plan review only. Do not execute Google Ads writes until separately approved.",
+  "safety": {
+    "ga4WritesMade": false,
+    "gtmWritesMade": false,
+    "gtmPublished": false,
+    "googleAdsTouched": false,
+    "googleAdsWritesMade": false,
+    "googleAdsConversionActionsCreated": false,
+    "googleAdsConversionsImported": false,
+    "googleAdsCampaignsCreated": false,
+    "metaTouched": false,
+    "runtimeFilesTouched": false,
+    "websiteRuntimeFilesTouched": false,
+    "secretsPrinted": false,
+    "tokensPrinted": false,
+    "piiPrinted": false,
+    "rawClickIdsPrinted": false,
+    "applyAllowed": false,
+    "executeNow": false
+  }
+}
