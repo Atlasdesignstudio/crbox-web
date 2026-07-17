@@ -1,0 +1,94 @@
+name: CRBOX Marketing Intelligence Daily
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Reporting profile to run
+        required: false
+        default: executive_daily
+
+# Nightly production schedule, to enable only after manual workflow_dispatch
+# validation succeeds on the default branch:
+# schedule:
+#   - cron: "0 5 * * *" # 05:00 UTC = 11:00 p.m. Costa Rica time.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crbox-marketing-intelligence-daily
+  cancel-in-progress: false
+
+jobs:
+  daily-analysis:
+    name: Run daily marketing intelligence
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+      GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
+      GOOGLE_ADS_CLIENT_ID: ${{ secrets.GOOGLE_ADS_CLIENT_ID }}
+      GOOGLE_ADS_CLIENT_SECRET: ${{ secrets.GOOGLE_ADS_CLIENT_SECRET }}
+      GOOGLE_ADS_REFRESH_TOKEN: ${{ secrets.GOOGLE_ADS_REFRESH_TOKEN }}
+      GOOGLE_ADS_DEVELOPER_TOKEN: ${{ secrets.GOOGLE_ADS_DEVELOPER_TOKEN }}
+      GOOGLE_ADS_CUSTOMER_ID: ${{ secrets.GOOGLE_ADS_CUSTOMER_ID }}
+      GOOGLE_ADS_LOGIN_CUSTOMER_ID: ${{ secrets.GOOGLE_ADS_LOGIN_CUSTOMER_ID }}
+      GOOGLE_ADS_API_VERSION: ${{ vars.GOOGLE_ADS_API_VERSION || 'v24' }}
+      GOOGLE_SEARCH_CONSOLE_CLIENT_ID: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CLIENT_ID }}
+      GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET: ${{ secrets.GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET }}
+      GOOGLE_SEARCH_CONSOLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_SEARCH_CONSOLE_REFRESH_TOKEN }}
+      GOOGLE_SEARCH_CONSOLE_PROPERTY: ${{ secrets.GOOGLE_SEARCH_CONSOLE_PROPERTY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --ignore-scripts --no-audit --no-fund
+          fi
+
+      - name: Run production-safe tests
+        run: |
+          npm run test:marketing:search-console
+          npm run test:marketing:intelligence
+          npm run test:marketing:daily-analysis
+          npm run test:marketing:workflow
+
+      - name: Validate required configuration
+        run: npm run marketing:ci-preflight
+
+      - name: Run daily marketing analysis
+        run: npm run marketing:daily-analysis -- --profile=${{ inputs.profile || 'executive_daily' }}
+
+      - name: Validate execution manifest
+        run: npm run marketing:daily-analysis:validate
+
+      - name: Upload daily report package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crbox-marketing-intelligence-${{ github.run_id }}
+          path: |
+            docs/marketing-ops-daily/
+            docs/marketing-ops-search-console-report.json
+            docs/marketing-ops-search-console-report.md
+            docs/marketing-ops-search-console-daily.csv
+            docs/marketing-ops-search-console-queries.csv
+            docs/marketing-ops-search-console-pages.csv
+          if-no-files-found: warn
+          retention-days: 60
