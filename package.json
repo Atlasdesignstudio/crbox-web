@@ -45,6 +45,17 @@
     "marketing:google-ads:controlled-import-apply": "node scripts/marketing-ops/index.js google-ads:controlled-import-apply",
     "marketing:google-ads:ga4-import-diagnostic": "node scripts/marketing-ops/index.js google-ads:ga4-import-diagnostic",
     "marketing:google-ads:post-apply-monitoring": "node scripts/marketing-ops/index.js google-ads:post-apply-monitoring",
-    "marketing:google-ads:conversion-monitoring-window": "node scripts/marketing-ops/index.js google-ads:conversion-monitoring-window"
+    "marketing:google-ads:conversion-monitoring-window": "node scripts/marketing-ops/index.js google-ads:conversion-monitoring-window",
+    "marketing:search-console": "node scripts/marketing-ops/index.js search-console",
+    "test:marketing:search-console": "node --test scripts/marketing-ops/search-console-report.test.js",
+    "marketing:intelligence": "node scripts/marketing-ops/index.js intelligence",
+    "test:marketing:intelligence": "node --test scripts/marketing-ops/intelligence/marketing-intelligence.test.js",
+    "marketing:ga4-analysis": "node scripts/marketing-ops/index.js ga4-analysis",
+    "marketing:google-ads-analysis": "node scripts/marketing-ops/index.js google-ads-analysis",
+    "marketing:daily-analysis": "node scripts/marketing-ops/index.js daily-analysis",
+    "marketing:ci-preflight": "node scripts/marketing-ops/index.js ci-preflight",
+    "marketing:daily-analysis:validate": "node scripts/marketing-ops/index.js daily-analysis:validate",
+    "test:marketing:daily-analysis": "node --test scripts/marketing-ops/intelligence/daily/daily-analysis.test.js",
+    "test:marketing:workflow": "node --test scripts/marketing-ops/intelligence/daily/github-actions-workflow.test.js"
   }
 }
