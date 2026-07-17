@@ -39,6 +39,17 @@
     "marketing:google-ads:account-preflight": "node scripts/marketing-ops/index.js google-ads:account-preflight",
     "marketing:google-ads:apply-payload-final-review": "node scripts/marketing-ops/index.js google-ads:apply-payload-final-review",
     "marketing:google-ads:controlled-import-approval": "node scripts/marketing-ops/index.js google-ads:controlled-import-approval",
-    "marketing:google-ads:manual-mapping-decision": "node scripts/marketing-ops/index.js google-ads:manual-mapping-decision"
+    "marketing:google-ads:manual-mapping-decision": "node scripts/marketing-ops/index.js google-ads:manual-mapping-decision",
+    "marketing:search-console": "node scripts/marketing-ops/index.js search-console",
+    "test:marketing:search-console": "node --test scripts/marketing-ops/search-console-report.test.js",
+    "marketing:intelligence": "node scripts/marketing-ops/index.js intelligence",
+    "test:marketing:intelligence": "node --test scripts/marketing-ops/intelligence/marketing-intelligence.test.js",
+    "marketing:ga4-analysis": "node scripts/marketing-ops/index.js ga4-analysis",
+    "marketing:google-ads-analysis": "node scripts/marketing-ops/index.js google-ads-analysis",
+    "marketing:daily-analysis": "node scripts/marketing-ops/index.js daily-analysis",
+    "marketing:ci-preflight": "node scripts/marketing-ops/index.js ci-preflight",
+    "marketing:daily-analysis:validate": "node scripts/marketing-ops/index.js daily-analysis:validate",
+    "test:marketing:daily-analysis": "node --test scripts/marketing-ops/intelligence/daily/daily-analysis.test.js",
+    "test:marketing:workflow": "node --test scripts/marketing-ops/intelligence/daily/github-actions-workflow.test.js"
   }
 }
