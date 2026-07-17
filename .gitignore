@@ -11,3 +11,14 @@ npm-debug.log*
 .DS_Store
 .oauth-gtm-edit-url.local.txt
 .oauth-gtm-publish-url.local.txt
+search-console-client-secret.json
+.oauth-search-console-url.local.txt
+search-console-token.json
+
+# Generated marketing intelligence reports
+docs/marketing-ops-daily/
+docs/marketing-ops-search-console-report.json
+docs/marketing-ops-search-console-report.md
+docs/marketing-ops-search-console-daily.csv
+docs/marketing-ops-search-console-queries.csv
+docs/marketing-ops-search-console-pages.csv
